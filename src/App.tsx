@@ -23,6 +23,7 @@ import { FAQView } from './views/FAQView';
 import { LegalView } from './views/LegalView';
 import { BlogView } from './views/BlogView';
 import { ExecutiveDashboardView } from './views/ExecutiveDashboardView';
+import { NotFoundPaymentView } from './views/NotFoundPaymentView';
 import { EnrolmentCheckoutModal } from './components/EnrolmentCheckoutModal';
 import { SpeakingEnquiryModal } from './components/SpeakingEnquiryModal';
 import { StudentPortalModal } from './components/StudentPortalModal';
@@ -34,6 +35,44 @@ import { ScrollProgressBar, ViewTransition } from './components/MotionEffects';
 import { authStorage, User } from './lib/api';
 
 import { COURSES, Course } from './data/coursesData';
+
+// Set to `false` once final payment is settled to restore the full website.
+const SITE_PENDING_PAYMENT = true;
+
+const VALID_VIEWS = [
+  'home',
+  'about-founder',
+  'about',
+  'about-institution',
+  'speaking',
+  'academy',
+  'physical-classes',
+  'course-details',
+  'household-professionals',
+  'private-households',
+  'enterprise',
+  'household-advisory',
+  'private-household-training',
+  'coaching-mentorship',
+  'events',
+  'events-graduation',
+  'resources',
+  'publications',
+  'knowledge-store',
+  'contact',
+  'partnerships',
+  'faq',
+  'blog',
+  'journal',
+  'articles',
+  'terms-conditions',
+  'privacy-policy',
+  'refund-policy',
+  'disclaimer',
+  'paia-manual',
+  'executive-dashboard',
+  'offline-learning',
+];
 
 export function App() {
   const [currentView, setCurrentView] = useState<string>('home');
@@ -118,6 +157,10 @@ export function App() {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (SITE_PENDING_PAYMENT) {
+    return <NotFoundPaymentView />;
+  }
 
   return (
     <div className="min-h-screen bg-[#0a122a] text-neutral-100 flex flex-col font-sans-body selection:bg-[#d4af37] selection:text-black">
@@ -322,6 +365,12 @@ export function App() {
               <div className="max-w-7xl mx-auto px-4 py-8">
                 <OfflineLearningHub />
               </div>
+            </ViewTransition>
+          )}
+
+          {!VALID_VIEWS.includes(currentView) && (
+            <ViewTransition key="not-found" viewKey="not-found">
+              <NotFoundPaymentView />
             </ViewTransition>
           )}
         </AnimatePresence>
